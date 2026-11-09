@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Aprimoramento de prompt",
+    "description": "Adiciona um botão ao lado dos controles de envio que reescreve o rascunho como um prompt mais claro e eficaz usando o contexto da conversa."
+  }
+}

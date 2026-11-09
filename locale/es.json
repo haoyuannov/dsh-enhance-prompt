@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mejora de prompts",
+    "description": "Añade un botón junto a los controles de envío que reescribe el borrador actual como un prompt más claro y eficaz usando el contexto de la conversación."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Amélioration de prompt",
+    "description": "Ajoute un bouton à côté des contrôles d'envoi qui réécrit le brouillon en un prompt plus clair et plus efficace à partir du contexte de la conversation."
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-enhance-prompt
+      name: '@local/dsh-enhance-prompt'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt Enhancer",
+    "description": "Adds a sparkle button beside the composer send controls: it rewrites the current draft into a clearer, more effective prompt using the conversation as context."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt-Verbesserung",
+    "description": "Fügt neben den Sende-Steuerelementen eine Schaltfläche hinzu, die den aktuellen Entwurf mit dem Gesprächskontext in einen klareren, wirksameren Prompt umschreibt."
+  }
+}
