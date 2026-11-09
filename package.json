@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-enhance-prompt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Adds a prompt-enhancement button beside the composer that rewrites the current draft with the conversation context.",
   "type": "module",

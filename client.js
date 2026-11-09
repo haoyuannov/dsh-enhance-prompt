@@ -93,10 +93,11 @@ window.__ModuleLoader__.load({
 .dsh-enhance-prompt-button:hover:not(:disabled) { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-brand-primary); }
 .dsh-enhance-prompt-button:active:not(:disabled) { background: var(--dsw-alias-bg-layer-1); }
 .dsh-enhance-prompt-button:disabled { cursor: default; opacity: 0.5; }
+.dsh-enhance-prompt-button[aria-busy="true"] { opacity: 1; color: var(--dsw-alias-brand-primary); cursor: progress; }
 .dsh-enhance-prompt-button:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
 .dsh-enhance-prompt-button[data-state="error"] { color: var(--dsw-alias-state-error-primary); }
-.dsh-enhance-prompt-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: dsh-enhance-prompt-spin 800ms linear infinite; }
-@keyframes dsh-enhance-prompt-spin { to { transform: rotate(360deg); } }
+.dsh-enhance-prompt-spinner { width: 16px; height: 16px; display: block; transform-box: border-box; transform-origin: 50% 50%; animation: dsh-enhance-prompt-spin 900ms linear infinite; }
+@keyframes dsh-enhance-prompt-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .dsh-enhance-prompt-status { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 20; width: max-content; max-width: 260px; padding: 6px 9px; border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-overlay); color: var(--dsw-alias-state-error-primary); font-size: 12px; line-height: 17px; white-space: normal; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14); }
 `;
 
@@ -123,6 +124,30 @@ window.__ModuleLoader__.load({
           stroke: 'currentColor',
           strokeWidth: 1.4,
           strokeLinecap: 'round',
+        }),
+      );
+    }
+
+    function SpinnerIcon() {
+      const radius = 8.4;
+      const circumference = 2 * Math.PI * radius;
+      return h('svg', {
+        className: 'dsh-enhance-prompt-spinner',
+        width: 16,
+        height: 16,
+        viewBox: '0 0 24 24',
+        'aria-hidden': true,
+        focusable: 'false',
+      },
+        h('circle', {
+          cx: 12,
+          cy: 12,
+          r: radius,
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 2.2,
+          strokeLinecap: 'round',
+          strokeDasharray: `${circumference * 0.68} ${circumference}`,
         }),
       );
     }
@@ -243,7 +268,7 @@ window.__ModuleLoader__.load({
           disabled: disabled || undefined,
           onMouseDown: (event) => event.preventDefault(),
           onClick,
-        }, busy ? h('span', { className: 'dsh-enhance-prompt-spinner', 'aria-hidden': true }) : h(SparkIcon)),
+        }, busy ? h(SpinnerIcon) : h(SparkIcon)),
       );
     }
 

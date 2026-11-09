@@ -42,7 +42,7 @@ plugin_manager install_bundle <本目录绝对路径>
 
 ## 目录与 git
 
-本目录既是插件源码，也是桌面 profile 链接进 `node_modules/@local/dsh-enhance-prompt` 的包。它是一个 git 仓库（`main` 分支，标签 `v1.0.0`），可以复制或克隆到其他机器，再用 `plugin_manager install_bundle <path>` 重新安装。
+本目录既是插件源码，也是桌面 profile 链接进 `node_modules/@local/dsh-enhance-prompt` 的包。它是一个 git 仓库（`main` 分支，标签 `v1.0.1`），可以复制或克隆到其他机器，再用 `plugin_manager install_bundle <path>` 重新安装。
 
 - 请在本目录编辑文件，不要在别的工作区副本里改。
 - `client.js`、`locale/*.json`、`icon.svg`：由 Web 客户端的构建监听拾取；看不到变化时刷新页面。
@@ -54,3 +54,8 @@ plugin_manager install_bundle <本目录绝对路径>
 - Host 端不使用第三方依赖；所需服务均通过字符串键获取（`connection`、`llm`、`sessions`、`agentDefaultModel`）。
 - Web 端从浏览器模块表获取 `react`，不重复打包 React。
 - 请求期间按钮进入 `busy` 状态；草稿为空或 composer 处于发送/提交阶段时按钮禁用。
+
+## 更新记录
+
+- `v1.0.1`：把「正在增强提示词…」的加载动画改为平滑的 SVG 圆弧（16px、圆头描边），加载期间按钮不再整体变灰，速度与配色更协调。
+- `v1.0.0`：首个版本。
